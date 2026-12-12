@@ -9,7 +9,7 @@ pipeline {
             steps { checkout scm }
         }
         stage('Build & Test') {
-            steps { sh './mvnw -B clean verify -Pproduction' }
+            steps { sh 'chmod +x mvnw && ./mvnw -B clean verify -Pproduction' }
             post {
                 always {
                     junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
